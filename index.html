@@ -2004,6 +2004,29 @@ box-shadow:0 28px 90px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.65)!impor
   }
 }
 </style>
+<style>
+  .mt-entry{display:flex;align-items:center;gap:26px;margin-top:26px;padding:24px 26px;border-radius:18px;
+    text-decoration:none;color:inherit;position:relative;overflow:hidden;
+    background:linear-gradient(120deg,#fff 0%,var(--surface-soft) 100%);
+    border:1px solid var(--border);box-shadow:var(--shadow-soft);
+    transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+  .mt-entry::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;
+    background:linear-gradient(180deg,var(--blue),var(--deep))}
+  .mt-entry:hover{transform:translateY(-2px);box-shadow:0 30px 80px oklch(0.38 0.04 255 / .16)}
+  .mt-entry__badge{flex:0 0 auto;font-size:12px;font-weight:600;letter-spacing:.04em;padding:6px 12px;border-radius:99px;
+    color:var(--blue);background:oklch(0.94 0.03 255);border:1px solid oklch(0.88 0.03 255)}
+  .mt-entry__body{flex:1 1 auto;display:flex;flex-direction:column;gap:6px;min-width:0}
+  .mt-entry__name{font-size:20px;font-weight:700;color:var(--deep-ink);letter-spacing:.01em}
+  .mt-entry__desc{font-size:14px;line-height:1.65;color:var(--muted)}
+  .mt-entry__go{flex:0 0 auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:#fff;
+    background:linear-gradient(160deg,var(--blue),var(--deep));padding:11px 20px;border-radius:99px;white-space:nowrap}
+  .mt-entry__go svg{width:16px;height:16px;transition:transform .25s var(--ease-out)}
+  .mt-entry:hover .mt-entry__go svg{transform:translateX(3px)}
+  @media (max-width:640px){
+    .mt-entry{flex-direction:column;align-items:flex-start;gap:14px;padding:20px}
+    .mt-entry__go{align-self:stretch;justify-content:center}
+  }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -2243,6 +2266,18 @@ box-shadow:0 28px 90px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.65)!impor
             <span class="stat-meta">已进入日常运行</span>
           </div>
         </div>
+
+        <a class="mt-entry" href="https://lib.morefunbooks.cn/map/" target="_blank" rel="noopener" data-reveal aria-label="打开魔方·门店通">
+          <span class="mt-entry__badge">已上线 · 对外开放</span>
+          <span class="mt-entry__body">
+            <strong class="mt-entry__name">魔方 · 门店通</strong>
+            <span class="mt-entry__desc">全国门店的对外入口：一屏看清门店位置与电话，每家店有自己的板报——营业时间、当期活动、新书到店；顾客可以直接给门店留言。</span>
+          </span>
+          <span class="mt-entry__go">
+            进入门店通
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M14 7l5 5-5 5"/></svg>
+          </span>
+        </a>
       </div>
     </section>
 
