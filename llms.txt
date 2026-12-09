@@ -1,19 +1,19 @@
 # luhongshuai.com - Astraea Plan
 
-> 企业级AI智能体集群架构 · 魔方小镇城市书房
+> 企业级 AI 智能体集群架构 · 魔方小镇城市书房
 
 ## About
-luhongshuai.com is the official website for Astraea Plan (formerly 玉衡计划), an enterprise-grade AI agent cluster architecture. It showcases how a 150+ store chain (魔方小镇城市书房) deploys 17 AI agents across departments using Hermes Agent framework.
+luhongshuai.com is the official website for Astraea Plan (玉衡计划), a private enterprise agent cluster for chain-store operations. It showcases the production deployment at 魔方小镇城市书房 across 188 stores, 49 cities and 10 departments.
 
 ## Key Topics
-- Enterprise AI agent architecture (17 agents, 12 departments)
-- Hermes Agent framework deployment
+- Private enterprise agent architecture
+- Long-term memory, autonomous execution and store monitoring
 - Multi-agent orchestration and A2A communication
+- Daily data loop and production traceability
 - Real-world retail AI implementation
-- Obsidian vault as agent memory system
 
 ## Site Structure
-- / - Landing page with architecture overview
+- / - Dynamic landing page with architecture overview
 - /sitemap.xml - Full site map
 
 ## Contact
