@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Astraea Plan 为连锁企业部署私有化智能体集群，覆盖长期记忆、自主办事、门店监控与数据闭环，业务数据不出公司。"
+    />
+    <meta name="theme-color" content="#f3f5f7" />
+    <title>Astraea Plan｜企业私有化智能体集群</title>
+    <link rel="canonical" href="https://luhongshuai.com/" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111924'/%3E%3Cpath d='M16 5l2.8 8.2L27 16l-8.2 2.8L16 27l-2.8-8.2L5 16l8.2-2.8L16 5z' fill='%23dcecff'/%3E%3C/svg%3E"
+    />
+    <meta property="og:title" content="Astraea Plan｜企业私有化智能体集群" />
+    <meta
+      property="og:description"
+      content="让招聘、巡检、分析与日常协同进入同一套可追溯的执行系统。部署在企业自有网络，业务数据不出公司。"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://luhongshuai.com/" />
+    <link rel="stylesheet" href="../assets/vendor/lenis.css" />
+    <link rel="stylesheet" href="../assets/astraea-2026.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "../assets/vendor/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+
+    <header class="site-header" id="site-header">
+      <a class="brand" href="#top" aria-label="Astraea Plan 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand-copy">
+          <strong>Astraea Plan</strong>
+          <small>玉衡计划</small>
+        </span>
+      </a>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="主导航">
+        <a href="#capabilities">能力</a>
+        <a href="#architecture">架构</a>
+        <a href="#proof">实证</a>
+        <a href="#deployment">部署</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="header-status">
+          <span class="status-light" aria-hidden="true"></span>
+          生产运行中
+        </span>
+        <button class="button button-dark header-button" type="button" data-open-demo>
+          预约评估
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M14 7l5 5-5 5" />
+          </svg>
+        </button>
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          type="button"
+          aria-label="打开导航"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          <span></span><span></span>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <nav aria-label="移动端导航">
+        <a href="#capabilities"><span>01</span>能力</a>
+        <a href="#architecture"><span>02</span>架构</a>
+        <a href="#proof"><span>03</span>实证</a>
+        <a href="#deployment"><span>04</span>部署</a>
+        <button type="button" data-open-demo>预约部署评估</button>
+      </nav>
+      <div class="mobile-menu-meta">
+        <span>PRIVATE AGENT CLUSTER</span>
+        <span>luhongshuai.com</span>
+      </div>
+    </div>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-grid" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="hero-copy">
+            <p class="eyebrow" data-reveal>
+              <span class="eyebrow-line"></span>
+              PRIVATE AGENT CLUSTER / 2026
+            </p>
+            <h1 data-reveal style="--reveal-delay: 60ms">
+              把智能体团队，<br />
+              <span>放进企业网络。</span>
+            </h1>
+            <p class="hero-lede" data-reveal style="--reveal-delay: 120ms">
+              让招聘、巡检、分析与日常协同进入同一套可追溯的执行系统。
+              <strong>部署在企业自有网络，业务数据不出公司。</strong>
+            </p>
+            <div class="hero-actions" data-reveal style="--reveal-delay: 180ms">
+              <button class="button button-blue" type="button" data-open-demo>
+                预约部署评估
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M14 7l5 5-5 5" />
+                </svg>
+              </button>
+              <a class="button button-ghost" href="#capabilities">
+                查看能力边界
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14M7 14l5 5 5-5" />
+                </svg>
+              </a>
+            </div>
+            <div class="hero-proof" data-reveal style="--reveal-delay: 240ms">
+              <span class="proof-avatars" aria-hidden="true">
+                <i>总</i><i>门</i><i>数</i>
+              </span>
+              <span>
+                <strong>188 家门店持续运行</strong>
+                <small>魔方小镇城市书房 · 20 省 / 50 城</small>
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-stage" data-reveal style="--reveal-delay: 100ms">
+            <div class="agent-stage" id="agent-stage">
+              <canvas id="agent-canvas" aria-label="玻璃球形态的智能体网络动态图形"></canvas>
+              <div class="stage-fallback" aria-hidden="true">
+                <span class="fallback-core"></span>
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div class="stage-label stage-label-top">
+              <span>CLUSTER SIGNAL</span>
+              <strong>10 条业务链</strong>
+            </div>
+            <div class="stage-label stage-label-bottom">
+              <span>DATA BOUNDARY</span>
+              <strong>企业内网</strong>
+            </div>
+
+            <div class="cluster-console glass-card">
+              <div class="console-head">
+                <span><i></i> Astraea runtime</span>
+                <span>LIVE</span>
+              </div>
+              <div class="console-orbit" aria-hidden="true">
+                <span class="console-core"></span>
+                <i></i><i></i><i></i><i></i>
+              </div>
+              <div class="console-grid">
+                <div><span>ACTIVE AGENTS</span><strong>10</strong></div>
+                <div><span>DAILY TASKS</span><strong>182</strong></div>
+                <div><span>BOUNDARY</span><strong>PRIVATE</strong></div>
+              </div>
+              <div class="console-wave" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-metrics" aria-label="生产运行数据">
+          <div class="metric" data-reveal>
+            <span class="metric-index">01</span>
+            <strong><span data-count="188">0</span><small>+</small></strong>
+            <p>门店</p>
+          </div>
+          <div class="metric" data-reveal style="--reveal-delay: 50ms">
+            <span class="metric-index">02</span>
+            <strong><span data-count="49">0</span></strong>
+            <p>城市</p>
+          </div>
+          <div class="metric" data-reveal style="--reveal-delay: 100ms">
+            <span class="metric-index">03</span>
+            <strong><span data-count="10">0</span></strong>
+            <p>部门</p>
+          </div>
+          <div class="metric" data-reveal style="--reveal-delay: 150ms">
+            <span class="metric-index">04</span>
+            <strong><span data-count="182">0</span></strong>
+            <p>自动任务</p>
+          </div>
+          <div class="metric metric-note" data-reveal style="--reveal-delay: 200ms">
+            <span class="metric-index">SYS</span>
+            <strong>23:55</strong>
+            <p>每日闭环</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section capabilities" id="capabilities">
+        <div class="section-inner">
+          <div class="section-heading">
+            <div data-reveal>
+              <p class="eyebrow"><span class="eyebrow-line"></span>01 / CORE CAPABILITIES</p>
+              <h2>不是聊天窗口，<br />是能接住流程的智能体。</h2>
+            </div>
+            <p class="section-lede" data-reveal style="--reveal-delay: 70ms">
+              同一套集群承担记忆、执行、观察与复盘。人负责目标与判断，智能体负责把流程往前推，并把每一步留在企业自己的系统里。
+            </p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="cap-card cap-memory glass-card" data-reveal data-tilt>
+              <div class="cap-head">
+                <span>01 / MEMORY</span>
+                <span class="cap-status">持续积累</span>
+              </div>
+              <div class="memory-visual" aria-hidden="true">
+                <div class="memory-ring ring-a"></div>
+                <div class="memory-ring ring-b"></div>
+                <span class="memory-core">MEM</span>
+                <i class="memory-node node-a"></i>
+                <i class="memory-node node-b"></i>
+                <i class="memory-node node-c"></i>
+              </div>
+              <div class="cap-copy">
+                <h3>上下文留下来，<br />不用每次从头解释。</h3>
+                <p>门店、岗位、任务与历史处理结果持续沉淀。后续协作沿用同一套业务上下文。</p>
+              </div>
+            </article>
+
+            <article class="cap-card cap-action glass-card" data-reveal data-tilt style="--reveal-delay: 50ms">
+              <div class="cap-head">
+                <span>02 / AUTONOMY</span>
+                <span class="cap-status">自主办事</span>
+              </div>
+              <div class="task-flow" aria-hidden="true">
+                <div class="task-line"><span>01</span><i></i><b>理解目标</b></div>
+                <div class="task-line"><span>02</span><i></i><b>拆解任务</b></div>
+                <div class="task-line"><span>03</span><i></i><b>分派执行</b></div>
+                <div class="task-line"><span>04</span><i></i><b>结果回写</b></div>
+              </div>
+              <div class="cap-copy">
+                <h3>从一句话，<br />推进到完整动作。</h3>
+                <p>招聘、日报与运营任务按既定流程推进，关键节点保留人工确认。</p>
+              </div>
+            </article>
+
+            <article class="cap-card cap-vision glass-card" data-reveal data-tilt>
+              <div class="cap-head">
+                <span>03 / VISION</span>
+                <span class="cap-status">门店监控</span>
+              </div>
+              <div class="vision-frame">
+                <img src="../assets/bokeh-2.jpg" alt="智能设备在现场读取画面信号" loading="lazy" />
+                <span class="vision-scan" aria-hidden="true"></span>
+                <span class="vision-tag tag-a">现场信号</span>
+                <span class="vision-tag tag-b">异常识别</span>
+                <span class="vision-tag tag-c">任务派发</span>
+              </div>
+              <div class="cap-copy">
+                <h3>读帧，<br />不只读报表。</h3>
+                <p>现场画面被整理成可追问、可派发、可复核的运营任务。</p>
+              </div>
+            </article>
+
+            <article class="cap-card cap-loop glass-card" data-reveal data-tilt style="--reveal-delay: 50ms">
+              <div class="cap-head">
+                <span>04 / DAILY LOOP</span>
+                <span class="cap-status">每天 23:55</span>
+              </div>
+              <div class="loop-clock" aria-hidden="true">
+                <div class="clock-dial">
+                  <span></span><span></span><span></span><span></span>
+                  <strong>23:55</strong>
+                </div>
+                <div class="loop-bars">
+                  <i style="--h: 44%"></i><i style="--h: 68%"></i><i style="--h: 53%"></i>
+                  <i style="--h: 86%"></i><i style="--h: 72%"></i><i style="--h: 94%"></i>
+                </div>
+              </div>
+              <div class="cap-copy">
+                <h3>一天收拢，<br />第二天接着继续。</h3>
+                <p>汇总任务、结果与未完成项，标记异常，再生成次日可执行的上下文。</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section architecture" id="architecture">
+        <div class="section-inner">
+          <div class="architecture-head">
+            <div data-reveal>
+              <p class="eyebrow"><span class="eyebrow-line"></span>02 / SYSTEM ARCHITECTURE</p>
+              <h2>一个总控，<br />十条业务链。</h2>
+            </div>
+            <div class="architecture-copy" data-reveal style="--reveal-delay: 70ms">
+              <p>主控智能体统一理解目标、调度任务并保留上下文。业务智能体在各自边界内执行，结果重新汇入同一条任务链。</p>
+              <div class="layer-tabs" role="tablist" aria-label="架构层级">
+                <button type="button" role="tab" aria-selected="true" data-layer="core">总控</button>
+                <button type="button" role="tab" aria-selected="false" data-layer="inside">内部</button>
+                <button type="button" role="tab" aria-selected="false" data-layer="outside">对外</button>
+                <button type="button" role="tab" aria-selected="false" data-layer="store">门店</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="architecture-board glass-card" data-reveal>
+            <div class="network-map" aria-label="智能体网络结构图">
+              <svg class="network-lines" viewBox="0 0 900 560" aria-hidden="true">
+                <path d="M450 278 L185 135" />
+                <path d="M450 278 L715 135" />
+                <path d="M450 278 L185 425" />
+                <path d="M450 278 L715 425" />
+                <circle cx="450" cy="278" r="210" />
+                <circle cx="450" cy="278" r="145" />
+              </svg>
+              <div class="network-core">
+                <span class="core-glow"></span>
+                <small>MASTER</small>
+                <strong>总控智能体</strong>
+                <span>统一调度 / 学习 / 沉淀</span>
+              </div>
+              <button class="network-node node-inside" type="button" data-layer="inside">
+                <span>01</span><strong>内部办公</strong><small>财务 · 运营 · 图书 · 市场</small>
+              </button>
+              <button class="network-node node-outside" type="button" data-layer="outside">
+                <span>02</span><strong>对外业务</strong><small>招聘 · 客服 · 内容</small>
+              </button>
+              <button class="network-node node-store" type="button" data-layer="store">
+                <span>03</span><strong>门店现场</strong><small>巡检 · 数据 · 物料</small>
+              </button>
+              <div class="boundary-line" aria-hidden="true">
+                <span>企业自有网络边界</span>
+              </div>
+            </div>
+            <aside class="layer-panel" aria-live="polite">
+              <p class="layer-kicker">ACTIVE LAYER</p>
+              <span class="layer-number" id="layer-number">00</span>
+              <h3 id="layer-title">统一调度，保留上下文。</h3>
+              <p id="layer-description">
+                主控智能体把目标拆成任务，再按权限分派给各业务智能体。每一步都保留执行上下文与可追溯记录。
+              </p>
+              <ul id="layer-points">
+                <li>目标理解与任务拆解</li>
+                <li>跨部门调度与上下文传递</li>
+                <li>异常升级与人工接管</li>
+              </ul>
+              <div class="layer-status">
+                <span>STATUS</span>
+                <strong>持续运行</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section proof" id="proof">
+        <div class="section-inner">
+          <div class="proof-heading">
+            <div data-reveal>
+              <p class="eyebrow"><span class="eyebrow-line"></span>03 / PRODUCTION PROOF</p>
+              <h2>不是试点，<br />是每天都在跑。</h2>
+            </div>
+            <p class="section-lede" data-reveal style="--reveal-delay: 70ms">
+              从单店到跨区域连锁，同一套集群覆盖门店、总部与业务系统。七个月持续运行，能力不是演示，而是日常。
+            </p>
+          </div>
+
+          <div class="proof-grid">
+            <div class="proof-timeline glass-card" data-reveal>
+              <div class="timeline-head">
+                <span>PRODUCTION TIMELINE</span>
+                <span>LIVE</span>
+              </div>
+              <div class="timeline-item">
+                <time>07:30</time><i></i><div><strong>门店晨间准备</strong><span>物料、排班与当日任务同步</span></div>
+              </div>
+              <div class="timeline-item">
+                <time>14:00</time><i></i><div><strong>经营数据回写</strong><span>业务系统状态进入统一任务流</span></div>
+              </div>
+              <div class="timeline-item">
+                <time>23:55</time><i></i><div><strong>当日收敛</strong><span>结果、异常与未完成项汇总</span></div>
+              </div>
+              <div class="timeline-item">
+                <time>23:59</time><i></i><div><strong>管理复盘</strong><span>次日行动与上下文准备完成</span></div>
+              </div>
+              <div class="timeline-foot">
+                <span>7 个月持续运行</span>
+                <span>单点自愈 ≤ 5 分钟</span>
+              </div>
+            </div>
+
+            <a
+              class="product-entry glass-card"
+              href="https://lib.morefunbooks.cn/map/"
+              target="_blank"
+              rel="noopener"
+              data-reveal
+              style="--reveal-delay: 70ms"
+              data-tilt
+            >
+              <div class="product-image">
+                <img src="../assets/site-2026/map-preview-cropped.jpg" alt="魔方门店通全国门店地图" loading="lazy" />
+                <span class="product-badge">已上线 · 对外开放</span>
+              </div>
+              <div class="product-copy">
+                <div>
+                  <p>CONNECTED PRODUCT / 01</p>
+                  <h3>魔方 · 门店通</h3>
+                  <span>一屏查看全国门店、活动与留言入口。</span>
+                </div>
+                <span class="round-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5" /></svg>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="deployment" id="deployment">
+        <div class="section-inner">
+          <div class="deployment-card glass-card" data-reveal>
+            <div class="deployment-copy">
+              <p class="eyebrow"><span class="eyebrow-line"></span>04 / DEPLOYMENT REVIEW</p>
+              <h2>先选一条最值得<br />自动化的业务链路。</h2>
+              <p>
+                不从“全公司 AI 化”开始，而从门店每天都会发生、又反复消耗人力的流程开始。确认边界、接入系统，再用真实运行结果决定下一步。
+              </p>
+              <div class="deployment-actions">
+                <button class="button button-blue" type="button" data-open-demo>
+                  预约 30 分钟评估
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14M14 7l5 5-5 5" />
+                  </svg>
+                </button>
+                <button class="text-button" type="button" data-copy-wechat>
+                  微信 longjunhao
+                </button>
+              </div>
+            </div>
+            <ol class="deployment-steps">
+              <li><span>01</span><div><strong>网络环境确认</strong><small>明确数据边界与系统接入方式</small></div></li>
+              <li><span>02</span><div><strong>业务链路选择</strong><small>从高频、重复、可量化的流程开始</small></div></li>
+              <li><span>03</span><div><strong>生产运行复盘</strong><small>用真实结果决定下一步扩展</small></div></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="返回首页">
+            <span class="brand-mark" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+            <span class="brand-copy"><strong>Astraea Plan</strong><small>玉衡计划</small></span>
+          </a>
+          <p>面向连锁企业的私有化智能体集群。把长期记忆、自主办事、门店监控与数据闭环放进企业自己的网络。</p>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          <a href="capabilities.html">能力</a>
+          <a href="architecture.html">架构</a>
+          <a href="cases.html">案例</a>
+          <a href="pricing.html">投入</a>
+          <a href="about.html">关于</a>
+        </nav>
+        <div class="footer-meta">
+          <span>© <span id="year">2026</span> Astraea Plan</span>
+          <span>私有化部署 · 数据不出公司</span>
+          <span>Powered by Three.js + Lenis</span>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="demo-dialog" aria-labelledby="demo-title">
+      <div class="dialog-inner">
+        <button class="dialog-close" id="dialog-close" type="button" aria-label="关闭预约窗口">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+
+        <div id="demo-form-view">
+          <p class="dialog-kicker">DEPLOYMENT REVIEW / 30 MIN</p>
+          <h2 id="demo-title">把第一个业务场景说清楚。</h2>
+          <p class="dialog-lede">填写企业网络环境与希望先接入的业务。提交后我本人会收到这条留言，直接与你联系。</p>
+
+          <form class="demo-form" id="demo-form">
+            <label class="field">
+              <span>公司名称 <b>*</b></span>
+              <input id="company" name="company" type="text" autocomplete="organization" placeholder="例如：魔方小镇" required />
+            </label>
+            <label class="field">
+              <span>联系人 <b>*</b></span>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="您的姓名" required />
+            </label>
+            <label class="field">
+              <span>企业微信 / 手机 <b>*</b></span>
+              <input id="contact" name="contact" type="text" autocomplete="tel" placeholder="便于项目团队联系" required />
+            </label>
+            <label class="field">
+              <span>门店规模</span>
+              <input id="scope" name="scope" type="text" inputmode="numeric" placeholder="例如：188" />
+            </label>
+            <label class="field field-wide">
+              <span>希望先接入的业务场景</span>
+              <textarea id="need" name="need" placeholder="例如：招聘流程、门店巡检、经营日报或晚间的数据收敛"></textarea>
+            </label>
+            <div class="wechat-block">
+              <div>
+                <span>不想填表，直接加微信</span>
+                <strong id="wechat-id">longjunhao</strong>
+              </div>
+              <button class="text-button" type="button" data-copy-wechat>复制微信号</button>
+            </div>
+            <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <div class="form-footer">
+              <p>提交后留言进入私人留言箱，仅项目团队可见。</p>
+              <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+              <button class="button button-blue" type="submit">
+                提交预约
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M14 7l5 5-5 5" />
+                </svg>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="demo-success" id="demo-success" hidden tabindex="-1">
+          <span class="success-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" /></svg>
+          </span>
+          <h3>已经收到了</h3>
+          <p class="dialog-lede">留言已进入私人留言箱，我会尽快联系你。想快一点，也可以直接加微信 <strong>longjunhao</strong>。</p>
+          <div class="demo-summary" id="demo-summary"></div>
+          <div class="success-actions">
+            <button class="button button-dark" id="copy-summary" type="button">复制填写内容</button>
+            <button class="button button-ghost" id="edit-summary" type="button">返回修改</button>
+          </div>
+          <span class="copy-status" id="copy-status" aria-live="polite"></span>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">微信号已复制</div>
+
+    <script type="module" src="../assets/astraea-2026.js"></script>
+  </body>
+</html>
