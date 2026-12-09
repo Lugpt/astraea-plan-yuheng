@@ -402,9 +402,18 @@ async function initLiquidGlass() {
   scene.environment = pmremGenerator.fromScene(room, 0.04).texture;
   room.dispose?.();
 
+  const architectureTexture = new THREE.TextureLoader().load(
+    "./assets/site-2026/liquid-architecture.jpg",
+    (texture) => {
+      texture.colorSpace = THREE.SRGBColorSpace;
+      texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    },
+  );
+
   const backgroundUniforms = {
     uTime: { value: 0 },
     uPointer: { value: new THREE.Vector2(0, 0) },
+    uTexture: { value: architectureTexture },
   };
 
   const backgroundMaterial = new THREE.ShaderMaterial({
@@ -422,43 +431,32 @@ async function initLiquidGlass() {
       varying vec2 vUv;
       uniform float uTime;
       uniform vec2 uPointer;
-
-      float line(float value, float width) {
-        return 1.0 - smoothstep(0.0, width, abs(value));
-      }
+      uniform sampler2D uTexture;
 
       void main() {
         vec2 uv = vUv;
-        float px = uv.x + uPointer.x * 0.025;
-        float py = uv.y + uPointer.y * 0.02;
+        vec2 warpedUv = uv;
+        warpedUv.x += sin(uv.y * 8.0 + uTime * 0.22) * 0.0025 + uPointer.x * 0.005;
+        warpedUv.y += sin(uv.x * 6.0 - uTime * 0.18) * 0.0018 + uPointer.y * 0.004;
+        vec3 base = texture2D(uTexture, clamp(warpedUv, 0.001, 0.999)).rgb;
 
-        vec3 base = mix(vec3(0.94, 0.965, 0.985), vec3(0.78, 0.875, 0.94), py);
-        float ribbonA = sin((px * 5.5 + py * 1.8) + uTime * 0.22);
-        float ribbonB = sin((px * 3.8 - py * 2.4) - uTime * 0.18);
-        float bandA = smoothstep(0.66, 0.98, ribbonA);
-        float bandB = smoothstep(0.78, 0.99, ribbonB);
-
-        vec3 blue = vec3(0.03, 0.27, 0.92);
-        vec3 cyan = vec3(0.16, 0.72, 0.98);
-        vec3 warm = vec3(0.96, 0.55, 0.18);
-
-        base = mix(base, blue, bandA * 0.68);
-        base = mix(base, cyan, bandB * 0.34);
-        base = mix(base, warm, smoothstep(0.92, 1.0, sin(px * 8.0 - py * 5.0 + uTime * 0.16)) * 0.28);
+        float luminance = dot(base, vec3(0.2126, 0.7152, 0.0722));
+        base = mix(vec3(luminance), base, 1.12);
+        base = mix(base, vec3(0.07, 0.25, 0.52), 0.06);
 
         vec2 gridUv = uv * vec2(14.0, 11.0);
         vec2 grid = abs(fract(gridUv) - 0.5) / fwidth(gridUv);
         float gridLine = 1.0 - min(min(grid.x, grid.y), 1.0);
-        base = mix(base, vec3(0.08, 0.12, 0.16), gridLine * 0.08);
+        base = mix(base, vec3(0.92, 0.97, 1.0), gridLine * 0.12);
 
-        float vignette = smoothstep(1.08, 0.25, distance(uv, vec2(0.52, 0.48)));
-        base *= 0.91 + vignette * 0.09;
+        float vignette = smoothstep(1.05, 0.24, distance(uv, vec2(0.52, 0.48)));
+        base *= 0.82 + vignette * 0.18;
         gl_FragColor = vec4(base, 1.0);
       }
     `,
   });
 
-  const background = new THREE.Mesh(new THREE.PlaneGeometry(18, 14), backgroundMaterial);
+  const background = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), backgroundMaterial);
   background.position.z = -3.2;
   scene.add(background);
 
@@ -646,6 +644,18 @@ async function initLiquidGlass() {
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
+
+    const distance = camera.position.z - background.position.z;
+    const viewHeight = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * distance;
+    const viewWidth = viewHeight * camera.aspect;
+    const imageAspect = 2400 / 3062;
+    let planeWidth = viewWidth * 1.08;
+    let planeHeight = planeWidth / imageAspect;
+    if (planeHeight < viewHeight * 1.08) {
+      planeHeight = viewHeight * 1.08;
+      planeWidth = planeHeight * imageAspect;
+    }
+    background.scale.set(planeWidth, planeHeight, 1);
   }
 
   const resizeObserver = new ResizeObserver(resize);
