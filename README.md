@@ -62,6 +62,17 @@
     2026-08-09-*.pdf    # 架构文档 v2
 ```
 
+## 📝 文章（英文 · GitHub Discussions）
+
+按主题看这套架构在真实业务里的落地与观察：
+
+- **2026-12-11** [People Step Out, Tasks Keep Running: Three Shifts I've Seen in Human-Agent Work](https://github.com/Lugpt/astraea-plan/discussions/6) — 把业务真正交给智能体后，人身上发生的三类变化：工时、单人任务量、部门人员规模
+- **2026-09-18** [It Starts With One Correct Prompt: Why Prompting Is Only the Entry Point](https://github.com/Lugpt/astraea-plan/discussions/5) — 提示词只是入口，不是终点
+- **2026-09-05** [Don't Rush to Deploy a Hundred AI Agents — First Ask: Is Your Data Foundation Ready?](https://github.com/Lugpt/astraea-plan/discussions/4) — 智能体数量之前，先问数据底座
+- **2026-08-23** [I Tested Enterprise AI Transformation Across 188 Stores: Skip the Workflow Rebuild and 95% of Your Investment Is Wasted](https://github.com/Lugpt/astraea-plan/discussions/3) — 188 家门店实测：不换工作流的 AI 转型等于白花钱
+- **2026-08-18** [The Hardest Part of Enterprise AI Isn't the Agent Technology. It's the People.](https://github.com/Lugpt/astraea-plan/discussions/2) — 最难的不是智能体技术，是人
+- **2026-08-18** [I Actually Deployed an Enterprise-Grade Agent Cluster Into a Chain Retail Brand](https://github.com/Lugpt/astraea-plan/discussions/1) — 企业级智能体集群真正部署进连锁零售品牌
+
 ## 🌐 链接
 
 - 官网：**[luhongshuai.com](https://luhongshuai.com/)**
