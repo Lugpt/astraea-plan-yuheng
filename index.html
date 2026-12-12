@@ -31,6 +31,176 @@
       }
     </script>
     <style>
+      /* ===== 段落出口按钮 ===== */
+      .section-out {
+        display: inline-flex; align-items: center; gap: 14px;
+        margin-top: 30px; padding: 13px 22px;
+        border-radius: 999px; border: 1px solid var(--line);
+        background: rgba(255,255,255,.7); text-decoration: none; color: var(--ink);
+        font-size: 14.5px; font-weight: 600;
+        transition: border-color .4s var(--ease), background .4s, transform .4s var(--ease);
+      }
+      .section-out small {
+        font-size: 10.5px; letter-spacing: .16em; color: var(--muted);
+        font-weight: 700; margin-left: 8px;
+      }
+      .section-out i { font-style: normal; color: var(--blue); transition: transform .4s var(--ease); }
+      .section-out:hover { border-color: rgba(23,105,255,.4); background: #fff; transform: translateY(-2px); }
+      .section-out:hover i { transform: translateX(5px); }
+
+      /* ===== 八项能力网格 ===== */
+      .cap-grid {
+        display: grid; grid-template-columns: repeat(4, minmax(0,1fr));
+        gap: 16px; margin-top: 44px;
+      }
+      .cap-card {
+        position: relative; display: flex; flex-direction: column; gap: 11px;
+        padding: 26px 24px 22px; border-radius: 16px;
+        background: rgba(255,255,255,.68); border: 1px solid var(--line);
+        text-decoration: none; color: inherit; overflow: hidden;
+        box-shadow: 0 16px 44px -34px rgba(27,43,58,.6);
+        transition: transform .5s var(--ease), border-color .4s, box-shadow .5s, background .4s;
+      }
+      .cap-card::before {
+        content:''; position:absolute; inset:0 0 auto; height:2px;
+        background: linear-gradient(90deg, var(--blue), var(--cyan));
+        transform: scaleX(0); transform-origin: left; transition: transform .55s var(--ease);
+      }
+      .cap-card:hover { transform: translateY(-5px); border-color: rgba(23,105,255,.32); background:#fff;
+        box-shadow: 0 26px 60px -30px rgba(23,105,255,.36); }
+      .cap-card:hover::before { transform: scaleX(1); }
+      .cap-num {
+        font-size: 11.5px; font-weight: 800; letter-spacing: .16em;
+        color: var(--muted); transition: color .4s;
+      }
+      .cap-card:hover .cap-num { color: var(--blue); }
+      .cap-card h3 { font-size: 18.5px; font-weight: 600; line-height: 1.35; }
+      .cap-card p { font-size: 13.5px; line-height: 1.72; color: var(--ink-soft); }
+      .cap-go {
+        margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 600;
+        color: var(--blue); opacity: .55; transition: opacity .4s, transform .4s var(--ease);
+      }
+      .cap-card:hover .cap-go { opacity: 1; transform: translateX(4px); }
+
+      /* ===== 架构总览 ===== */
+      .arch-band { background: var(--paper-light); }
+      .arch-figure { margin: 40px 0 0; }
+      .arch-figure .fig-box {
+        border-radius: 18px; overflow: hidden; border: 1px solid var(--line);
+        background: #fff; box-shadow: 0 26px 64px -40px rgba(27,43,58,.55);
+        cursor: zoom-in; position: relative;
+      }
+      .arch-figure .fig-box::after {
+        content: '点击看大图'; position: absolute; right: 14px; bottom: 12px;
+        font-size: 11.5px; color: var(--ink-soft); background: rgba(255,255,255,.94);
+        border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+        letter-spacing: .06em; opacity: 0; transition: opacity .3s;
+      }
+      .arch-figure .fig-box:hover::after { opacity: 1; }
+      .arch-figure img { display: block; width: 100%; height: auto; transition: transform .8s var(--ease); }
+      .arch-figure .fig-box:hover img { transform: scale(1.012); }
+      .arch-figure figcaption {
+        padding: 14px 4px 0; font-size: 13.5px; line-height: 1.75; color: var(--muted);
+      }
+      .arch-lightbox {
+        position: fixed; inset: 0; z-index: 9999; background: rgba(8,14,26,.94);
+        display: none; align-items: center; justify-content: center; padding: 3vh 3vw; cursor: zoom-out;
+      }
+      .arch-lightbox.on { display: flex; }
+      .arch-lightbox img {
+        max-width: 100%; max-height: 94vh; width: auto; height: auto;
+        border-radius: 10px; box-shadow: 0 30px 90px rgba(0,0,0,.55);
+      }
+      .arch-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+      .arch-links a {
+        display: inline-flex; align-items: center; gap: 10px;
+        padding: 12px 20px; border-radius: 999px;
+        border: 1px solid var(--line); background: #fff;
+        text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 600;
+        transition: border-color .4s, transform .4s var(--ease), box-shadow .4s;
+      }
+      .arch-links a small { font-size: 10.5px; letter-spacing: .14em; color: var(--muted); font-weight: 700; }
+      .arch-links a i { font-style: normal; color: var(--blue); }
+      .arch-links a:hover { border-color: rgba(23,105,255,.36); transform: translateY(-2px);
+        box-shadow: 0 16px 34px -26px rgba(23,105,255,.5); }
+
+      /* ===== 案例卡 ===== */
+      .case-grid {
+        display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+        gap: 18px; margin-top: 40px;
+      }
+      .case-card {
+        display: flex; flex-direction: column; border-radius: 18px; overflow: hidden;
+        background: rgba(255,255,255,.72); border: 1px solid var(--line);
+        text-decoration: none; color: inherit;
+        box-shadow: 0 18px 48px -36px rgba(27,43,58,.6);
+        transition: transform .5s var(--ease), border-color .4s, box-shadow .5s;
+      }
+      .case-card:hover { transform: translateY(-5px); border-color: rgba(23,105,255,.3);
+        box-shadow: 0 28px 64px -32px rgba(23,105,255,.34); }
+      .case-thumb { position: relative; aspect-ratio: 16/10; overflow: hidden; background: #dfe6ee; }
+      .case-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+      .case-card:hover .case-thumb img { transform: scale(1.055); }
+      .case-tag {
+        position: absolute; left: 14px; top: 14px;
+        font-size: 11px; font-weight: 700; letter-spacing: .12em;
+        color: var(--ink); background: rgba(255,255,255,.92);
+        border-radius: 999px; padding: 5px 11px;
+      }
+      .case-body { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 9px; flex: 1; }
+      .case-body h3 { font-size: 19px; line-height: 1.4; font-weight: 600; }
+      .case-body p { font-size: 13.5px; line-height: 1.72; color: var(--ink-soft); }
+      .case-go { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 600; color: var(--blue); }
+      .case-go i { font-style: normal; display: inline-block; transition: transform .4s var(--ease); }
+      .case-card:hover .case-go i { transform: translate(4px,-4px); }
+
+      /* ===== 右侧段落指示器 ===== */
+      .section-dots {
+        position: fixed; right: 26px; top: 50%; transform: translateY(-50%);
+        z-index: 60; display: flex; flex-direction: column; gap: 14px; opacity: 0;
+        transition: opacity .5s; pointer-events: none;
+      }
+      .section-dots.on { opacity: 1; pointer-events: auto; }
+      .section-dots a {
+        position: relative; display: block; width: 8px; height: 8px; border-radius: 50%;
+        background: rgba(15,23,32,.18); transition: background .35s, transform .35s var(--ease);
+      }
+      .section-dots a.on { background: var(--blue); transform: scale(1.6); }
+      .section-dots a span {
+        position: absolute; right: 20px; top: 50%; transform: translateY(-50%) translateX(6px);
+        font-size: 12px; font-weight: 600; color: var(--ink); white-space: nowrap;
+        background: rgba(255,255,255,.96); border: 1px solid var(--line);
+        border-radius: 7px; padding: 4px 10px; opacity: 0; pointer-events: none;
+        transition: opacity .3s, transform .3s var(--ease);
+      }
+      .section-dots a:hover span { opacity: 1; transform: translateY(-50%) translateX(0); }
+
+      /* ===== 响应式（1280 / 1080 / 900 / 640） ===== */
+      @media (max-width: 1280px) {
+        .cap-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
+      }
+      @media (max-width: 1080px) {
+        .cap-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+        .case-grid { grid-template-columns: 1fr; max-width: 560px; }
+        .section-dots { display: none; }
+      }
+      @media (max-width: 900px) {
+        .case-grid { max-width: none; }
+        .arch-figure { margin-top: 30px; }
+        .arch-figure figcaption { font-size: 13px; }
+        .section-out { width: 100%; justify-content: space-between; }
+      }
+      @media (max-width: 640px) {
+        .cap-grid { grid-template-columns: 1fr; gap: 12px; margin-top: 30px; }
+        .cap-card { padding: 22px 20px 18px; }
+        .cap-card h3 { font-size: 17.5px; }
+        .arch-figure .fig-box::after { display: none; }
+        .arch-links { flex-direction: column; }
+        .arch-links a { justify-content: space-between; }
+        .case-body { padding: 18px 18px 16px; }
+        .case-body h3 { font-size: 17.5px; }
+      }
+
       /* WRITING / 观点卡片 */
       .writing-grid {
         display: grid;
@@ -107,11 +277,11 @@
       </a>
 
       <nav class="primary-nav" aria-label="主导航">
-        <a href="#what">是什么</a>
-        <a href="#capabilities">能力</a>
-        <a href="#proof">实证</a>
-        <a href="#writing">观点</a>
-        <a href="#deployment">部署</a>
+        <a href="architecture.html">架构</a>
+        <a href="capabilities.html">能力</a>
+        <a href="cases.html">案例</a>
+        <a href="pricing.html">投入</a>
+        <a href="about.html">关于</a>
       </nav>
 
       <div class="header-actions">
@@ -135,11 +305,12 @@
 
     <div class="mobile-menu" id="mobile-menu" aria-hidden="true" inert>
       <nav aria-label="移动端导航">
-        <a href="#what"><span>01</span>是什么</a>
-        <a href="#capabilities"><span>02</span>能力</a>
-        <a href="#proof"><span>03</span>实证</a>
-        <a href="#writing"><span>04</span>观点</a>
-        <a href="#deployment"><span>05</span>部署</a>
+        <a href="architecture.html"><span>01</span>架构</a>
+        <a href="capabilities.html"><span>02</span>能力</a>
+        <a href="cases.html"><span>03</span>案例</a>
+        <a href="pricing.html"><span>04</span>投入</a>
+        <a href="about.html"><span>05</span>关于</a>
+        <a href="#what"><span>—</span>从头看</a>
         <button type="button" data-open-demo>预约部署评估</button>
       </nav>
     </div>
@@ -246,6 +417,10 @@
               <h3>留下结果</h3>
               <p>结果、过程与上下文一起沉淀，下一次接着继续。</p>
             </article>
+            <a class="section-out" href="architecture.html" data-reveal style="--delay: 100ms">
+              <span>看完整架构 <small>ARCHITECTURE</small></span>
+              <i>→</i>
+            </a>
           </div>
 
           <div class="ops-console" data-reveal style="--delay: 160ms">
@@ -321,8 +496,10 @@
       <section class="section capabilities" id="capabilities">
         <div class="section-inner">
           <div class="capability-heading">
-            <p class="section-label" data-reveal>02 / CORE CAPABILITIES</p>
-            <h2 data-reveal style="--delay: 50ms">四层能力，<br />组成一条完整的执行链。</h2>
+            <p class="section-label" data-reveal>02 / EXECUTION CHAIN</p>
+            <h2 data-reveal style="--delay: 50ms">四层机制，<br />组成一条完整的执行链。</h2>
+            <p data-reveal style="--delay: 80ms">记忆、执行、视觉、闭环——这是它办事的方式。
+              往下是它已经办成的事。</p>
           </div>
 
           <div class="capability-shell" data-reveal style="--delay: 80ms">
@@ -408,10 +585,114 @@
         </div>
       </section>
 
+
+      <section class="section capability-index" id="capabilities-index">
+        <div class="section-inner">
+          <div class="capability-heading">
+            <p class="section-label" data-reveal>03 / WHAT IT RUNS</p>
+            <h2 data-reveal style="--delay: 50ms">八项能力，<br />围绕门店每天真正发生的事。</h2>
+            <p data-reveal style="--delay: 80ms">
+              不是通用模型能力清单，是这家公司日常在跑的具体流程。
+              每一项都能点开看它怎么做、边界在哪。
+            </p>
+          </div>
+
+          <div class="cap-grid">
+            <a class="cap-card" href="cap-dailyclose.html" data-reveal style="--delay:0ms">
+              <span class="cap-num">01</span>
+              <h3>数据日清</h3>
+              <p>同一时点，自动交同一份作业。口径只有一条。</p>
+              <span class="cap-go">看看怎么做 →</span>
+            </a>
+            <a class="cap-card" href="cap-memory.html" data-reveal style="--delay:60ms">
+              <span class="cap-num">02</span>
+              <h3>长期记忆</h3>
+              <p>把做过的事变成下一次的起点，组织不再反复付学费。</p>
+              <span class="cap-go">看看怎么做 →</span>
+            </a>
+            <a class="cap-card" href="cap-vision.html" data-reveal style="--delay:120ms">
+              <span class="cap-num">03</span>
+              <h3>门店读帧监控</h3>
+              <p>总部直连门店画面，把视频变成当天待办。</p>
+              <span class="cap-go">看看怎么做 →</span>
+            </a>
+            <a class="cap-card" href="cap-attendance.html" data-reveal style="--delay:180ms">
+              <span class="cap-num">04</span>
+              <h3>考勤监察</h3>
+              <p>自动核查多门店多班次考勤，只标记异常，处理走制度。</p>
+              <span class="cap-go">看看怎么做 →</span>
+            </a>
+            <a class="cap-card" href="cap-hiring.html" data-reveal style="--delay:0ms">
+              <span class="cap-num">05</span>
+              <h3>自主招聘</h3>
+              <p>把回复、筛选、排期接成一条连续动作，决定留给人。</p>
+              <span class="cap-go">看看怎么做 →</span>
+            </a>
+            <a class="cap-card" href="cap-intel.html" data-reveal style="--delay:60ms">
+              <span class="cap-num">06</span>
+              <h3>第三方平台情报</h3>
+              <p>从刷不完的平台信号，到一份当天可读的日报。</p>
+              <span class="cap-go">看看怎么做 →</span>
+            </a>
+            <a class="cap-card" href="cap-qa.html" data-reveal style="--delay:120ms">
+              <span class="cap-num">07</span>
+              <h3>企业问答客服</h3>
+              <p>一台单独的机器，一道不能绕开的边界。宁可答不了，也不越界。</p>
+              <span class="cap-go">看看怎么做 →</span>
+            </a>
+            <a class="cap-card" href="cap-dev.html" data-reveal style="--delay:180ms">
+              <span class="cap-num">08</span>
+              <h3>软件开发</h3>
+              <p>需求拆解、智能体实现、人工验收，散单不再排队。</p>
+              <span class="cap-go">看看怎么做 →</span>
+            </a>
+          </div>
+
+          <a class="section-out" href="capabilities.html" data-reveal style="--delay:120ms">
+            <span>全部能力与边界 <small>CAPABILITIES</small></span>
+            <i>→</i>
+          </a>
+        </div>
+      </section>
+
+      <section class="section arch-band" id="architecture">
+        <div class="section-inner">
+          <div class="capability-heading">
+            <p class="section-label" data-reveal>04 / ARCHITECTURE</p>
+            <h2 data-reveal style="--delay: 50ms">一个集中工作台，<br />管住所有智能体。</h2>
+            <p data-reveal style="--delay: 80ms">
+              主控分派、部门执行、软件就地生成——全部运行在同一台企业内网机器里。
+              人走了工作台还在，新人接手照样能跑。
+            </p>
+          </div>
+
+          <figure class="arch-figure reveal" data-reveal style="--delay:100ms">
+            <div class="fig-box" role="button" tabindex="0" aria-label="查看架构大图">
+              <img loading="lazy" decoding="async" src="./assets/arch-workbench.webp"
+                   width="2400" height="1339"
+                   alt="集中工作台架构：主控智能体统一分派，财务、运营、企划三组智能体各自执行工作并生成业务小软件，全部运行在同一个集中部署工作台内" />
+            </div>
+            <figcaption>
+              示意图：主控统一分派，部门智能体既做本部门的活、也能跨部门协作；
+              执行中顺手产出的业务小软件，同样留在企业本地服务器。
+            </figcaption>
+          </figure>
+
+          <div class="arch-links" data-reveal style="--delay:140ms">
+            <a href="architecture.html"><span>五个部件 <small>OVERVIEW</small></span><i>→</i></a>
+            <a href="arch-cluster.html"><span>总控集群 <small>CLUSTER</small></span><i>→</i></a>
+            <a href="arch-models.html"><span>双模型通道 <small>MODELS</small></span><i>→</i></a>
+            <a href="arch-knowledge.html"><span>部门知识库 <small>KNOWLEDGE</small></span><i>→</i></a>
+            <a href="arch-selfheal.html"><span>自愈 <small>SELF-HEAL</small></span><i>→</i></a>
+            <a href="arch-a2a.html"><span>A2A 协议 <small>PROTOCOL</small></span><i>→</i></a>
+          </div>
+        </div>
+      </section>
+
       <section class="section proof" id="proof">
         <div class="section-inner">
           <div class="proof-head">
-            <p class="section-label" data-reveal>03 / PRODUCTION PROOF</p>
+            <p class="section-label" data-reveal>05 / PRODUCTION PROOF</p>
             <h2 data-reveal style="--delay: 50ms">这些能力不是演示。<br />它们每天都在运行。</h2>
           </div>
 
@@ -422,6 +703,48 @@
             <div><strong data-count="182">0</strong><span>自动任务</span></div>
             <div><strong>7</strong><span>个月持续运行</span></div>
           </div>
+
+
+          <div class="case-grid">
+            <a class="case-card" href="case-mofang.html" data-reveal style="--delay:0ms">
+              <div class="case-thumb">
+                <img src="./assets/site-2026/map-preview-cropped.jpg" alt="连锁书店门店分布示意" loading="lazy" />
+                <span class="case-tag">CASE 01 / 连锁零售</span>
+              </div>
+              <div class="case-body">
+                <h3>200+ 门店，一套智能体在管。</h3>
+                <p>书、咖啡与 200 多家门店，共享同一套经营节奏。</p>
+                <span class="case-go">看完整案例 <i>↗</i></span>
+              </div>
+            </a>
+            <a class="case-card" href="case-efficiency.html" data-reveal style="--delay:70ms">
+              <div class="case-thumb">
+                <img src="./assets/bokeh-2.jpg" alt="运营数据看板示意" loading="lazy" />
+                <span class="case-tag">CASE 02 / 运营效率</span>
+              </div>
+              <div class="case-body">
+                <h3>把重复劳动，从人身上拿下来。</h3>
+                <p>五项能力，把固定动作变成固定流程，182 个任务按场景触发。</p>
+                <span class="case-go">看完整案例 <i>↗</i></span>
+              </div>
+            </a>
+            <a class="case-card" href="case-tech.html" data-reveal style="--delay:140ms">
+              <div class="case-thumb">
+                <img src="./assets/code-blue-1.jpg" alt="技术验证代码示意" loading="lazy" />
+                <span class="case-tag">CASE 03 / 技术验证</span>
+              </div>
+              <div class="case-body">
+                <h3>这些能力，我们都自己先跑过。</h3>
+                <p>把结论写在演示之前，四条实测记录，不承诺全能。</p>
+                <span class="case-go">看完整案例 <i>↗</i></span>
+              </div>
+            </a>
+          </div>
+
+          <a class="section-out" href="cases.html" data-reveal style="--delay:120ms">
+            <span>全部案例 <small>ALL CASES</small></span>
+            <i>→</i>
+          </a>
 
           <a
             class="proof-product"
@@ -447,7 +770,7 @@
       <section class="section writing" id="writing">
         <div class="section-inner">
           <div class="proof-head">
-            <p class="section-label" data-reveal>04 / WRITING</p>
+            <p class="section-label" data-reveal>06 / WRITING</p>
             <h2 data-reveal style="--delay: 50ms">写过的一些判断，<br />都来自真实运行。</h2>
           </div>
 
@@ -478,7 +801,7 @@
         <div class="section-inner">
           <div class="deployment-layout">
             <div class="deployment-copy">
-              <p class="section-label" data-reveal>05 / START SMALL</p>
+              <p class="section-label" data-reveal>07 / START SMALL</p>
               <h2 data-reveal style="--delay: 50ms">不用一次改造公司。<br />先让一条流程真正跑起来。</h2>
               <p data-reveal style="--delay: 90ms">
                 确认网络边界，选择一条高频、重复、可量化的业务链路。
@@ -501,6 +824,20 @@
         </div>
       </section>
     </main>
+
+    <nav class="section-dots" id="section-dots" aria-label="页面段落">
+      <a href="#what" data-dot="what"><span>它怎么工作</span></a>
+      <a href="#capabilities" data-dot="capabilities"><span>执行链</span></a>
+      <a href="#capabilities-index" data-dot="capabilities-index"><span>八项能力</span></a>
+      <a href="#architecture" data-dot="architecture"><span>架构</span></a>
+      <a href="#proof" data-dot="proof"><span>实证</span></a>
+      <a href="#writing" data-dot="writing"><span>观点</span></a>
+      <a href="#deployment" data-dot="deployment"><span>怎么开始</span></a>
+    </nav>
+
+    <div class="arch-lightbox" id="archLightbox" aria-hidden="true" role="dialog" aria-label="架构大图">
+      <img src="" alt="集中工作台架构大图" />
+    </div>
 
     <footer class="site-footer">
       <div class="footer-inner">
@@ -585,6 +922,59 @@
     </dialog>
 
     <div class="copy-toast" id="copy-toast" role="status" aria-live="polite">微信号已复制</div>
+    <script>
+    (function () {
+      /* ---- 架构图灯箱 ---- */
+      var box = document.querySelector('.arch-figure .fig-box');
+      var lb = document.getElementById('archLightbox');
+      if (box && lb) {
+        var big = lb.querySelector('img');
+        var open = function () {
+          big.src = box.querySelector('img').currentSrc || box.querySelector('img').src;
+          lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false');
+          document.body.style.overflow = 'hidden';
+        };
+        var close = function () {
+          lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true');
+          document.body.style.overflow = '';
+        };
+        box.addEventListener('click', open);
+        box.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+        });
+        lb.addEventListener('click', close);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+      }
+
+      /* ---- 右侧段落指示器（滚动联动） ---- */
+      var dots = document.getElementById('section-dots');
+      if (dots && 'IntersectionObserver' in window) {
+        var links = [].slice.call(dots.querySelectorAll('a'));
+        var map = {};
+        links.forEach(function (a) {
+          var el = document.getElementById(a.dataset.dot);
+          if (el) map[a.dataset.dot] = { el: el, link: a, visible: false };
+        });
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            var id = en.target.id;
+            if (map[id]) map[id].visible = en.isIntersecting;
+          });
+          var active = null;
+          links.forEach(function (a) {
+            var m = map[a.dataset.dot];
+            if (m && m.visible) { active = a.dataset.dot; a.classList.add('on'); }
+            else a.classList.remove('on');
+          });
+          if (active) dots.classList.add('on');
+        }, { rootMargin: '-40% 0px -40% 0px', threshold: 0 });
+        Object.keys(map).forEach(function (k) { io.observe(map[k].el); });
+        window.addEventListener('scroll', function () {
+          dots.classList.toggle('on', window.scrollY > 400);
+        }, { passive: true });
+      }
+    })();
+    </script>
     <script type="module" src="./assets/astraea-liquid.js"></script>
   </body>
 </html>
