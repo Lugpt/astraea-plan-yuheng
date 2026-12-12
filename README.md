@@ -64,6 +64,8 @@
 
 ## 📝 文章（英文 · GitHub Discussions）
 
+> 纯 markdown 版（可被搜索引擎直接收录）：[`articles/`](articles/)
+
 按主题看这套架构在真实业务里的落地与观察：
 
 - **2026-12-12** [How Should a Company Grow AI Talent? Make One Department Work, Then Move One Person Out](https://github.com/Lugpt/astraea-plan/discussions/7) — 先跑通一个部门再调一个人出去：AI 人才培养的顺序与跨部门复制法
