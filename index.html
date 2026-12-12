@@ -30,6 +30,69 @@
         }
       }
     </script>
+    <style>
+      /* WRITING / 观点卡片 */
+      .writing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+        margin-top: 42px;
+      }
+      .writing-card {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        padding: 32px 28px 26px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.66);
+        border: 1px solid var(--line);
+        box-shadow: 0 20px 54px -32px rgba(27, 43, 58, 0.55);
+        text-decoration: none;
+        color: inherit;
+        transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.5s;
+      }
+      .writing-card:hover {
+        transform: translateY(-4px);
+        border-color: rgba(23, 105, 255, 0.34);
+        box-shadow: 0 28px 64px -30px rgba(23, 105, 255, 0.38);
+      }
+      .writing-meta {
+        font-size: 11.5px;
+        letter-spacing: 0.14em;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .writing-card h3 {
+        font-size: 20px;
+        line-height: 1.42;
+        letter-spacing: -0.2px;
+        font-weight: 600;
+      }
+      .writing-card p {
+        font-size: 14px;
+        line-height: 1.78;
+        color: var(--ink-soft);
+      }
+      .writing-more {
+        margin-top: auto;
+        padding-top: 6px;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--blue);
+        letter-spacing: 0.02em;
+      }
+      .writing-more i {
+        font-style: normal;
+        display: inline-block;
+        transition: transform 0.4s var(--ease);
+      }
+      .writing-card:hover .writing-more i { transform: translate(3px, -3px); }
+      @media (max-width: 980px) {
+        .writing-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 30px; }
+        .writing-card { padding: 26px 22px 22px; }
+        .writing-card h3 { font-size: 18px; }
+      }
+    </style>
   </head>
   <body>
     <a class="skip-link" href="#main">跳到主要内容</a>
@@ -47,6 +110,7 @@
         <a href="#what">是什么</a>
         <a href="#capabilities">能力</a>
         <a href="#proof">实证</a>
+        <a href="#writing">观点</a>
         <a href="#deployment">部署</a>
       </nav>
 
@@ -74,7 +138,8 @@
         <a href="#what"><span>01</span>是什么</a>
         <a href="#capabilities"><span>02</span>能力</a>
         <a href="#proof"><span>03</span>实证</a>
-        <a href="#deployment"><span>04</span>部署</a>
+        <a href="#writing"><span>04</span>观点</a>
+        <a href="#deployment"><span>05</span>部署</a>
         <button type="button" data-open-demo>预约部署评估</button>
       </nav>
     </div>
@@ -379,11 +444,41 @@
         </div>
       </section>
 
+      <section class="section writing" id="writing">
+        <div class="section-inner">
+          <div class="proof-head">
+            <p class="section-label" data-reveal>04 / WRITING</p>
+            <h2 data-reveal style="--delay: 50ms">写过的一些判断，<br />都来自真实运行。</h2>
+          </div>
+
+          <div class="writing-grid" data-reveal style="--delay: 80ms">
+            <a class="writing-card" href="https://juejin.cn/post/7718076392207384585" target="_blank" rel="noopener">
+              <span class="writing-meta">2026.12.12 · 行业观察</span>
+              <h3>芯片跌了四成，<br />问题不在芯片</h3>
+              <p>技术没有失效，是兑现速度跟不上资金的耐心。三条被忽略的硬事实。</p>
+              <span class="writing-more">阅读全文 <i>↗</i></span>
+            </a>
+            <a class="writing-card" href="https://juejin.cn/post/7717963403164893234" target="_blank" rel="noopener">
+              <span class="writing-meta">2026.12.12 · 组织与人才</span>
+              <h3>企业怎么培养 AI 人才：<br />先跑通一个部门</h3>
+              <p>AI 人才不是靠培训长出来的，是靠一个真正跑通的部门长出来的。</p>
+              <span class="writing-more">阅读全文 <i>↗</i></span>
+            </a>
+            <a class="writing-card" href="https://juejin.cn/post/7717879384591122442" target="_blank" rel="noopener">
+              <span class="writing-meta">2026.12.11 · 协同观察</span>
+              <h3>人退出，任务继续：<br />AI 协同的三大变化</h3>
+              <p>把业务真正交给智能体之后，人身上先发生的三种变化。</p>
+              <span class="writing-more">阅读全文 <i>↗</i></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <section class="section deployment" id="deployment">
         <div class="section-inner">
           <div class="deployment-layout">
             <div class="deployment-copy">
-              <p class="section-label" data-reveal>04 / START SMALL</p>
+              <p class="section-label" data-reveal>05 / START SMALL</p>
               <h2 data-reveal style="--delay: 50ms">不用一次改造公司。<br />先让一条流程真正跑起来。</h2>
               <p data-reveal style="--delay: 90ms">
                 确认网络边界，选择一条高频、重复、可量化的业务链路。
