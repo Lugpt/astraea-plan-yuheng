@@ -602,6 +602,42 @@
 .inline-figure .fig-box{border-radius:24px;overflow:hidden;box-shadow:0 28px 70px rgba(48,58,86,.14);border:1px solid #DDE2EA}
 .inline-figure img{display:block;width:100%;height:clamp(220px,30vw,400px);object-fit:cover}
 .inline-figure figcaption{padding:14px 22px;font-size:14px;line-height:1.6;color:#6B7689;background:#fff}
+    /* ==== 集中工作台架构图 ==== */
+    .arch-figure{margin:48px 0 0}
+    .arch-figure .fig-box{
+      border-radius:20px;overflow:hidden;border:1px solid #DDE2EA;background:#fff;
+      box-shadow:0 24px 60px rgba(48,58,86,.13);cursor:zoom-in;position:relative;
+    }
+    .arch-figure .fig-box::after{
+      content:'点击查看大图';position:absolute;right:14px;bottom:12px;
+      font-size:11.5px;letter-spacing:.08em;color:#3B4A63;background:rgba(255,255,255,.92);
+      border:1px solid #DDE2EA;border-radius:999px;padding:5px 12px;
+      font-family:var(--font-mono);opacity:0;transition:opacity .3s;
+    }
+    .arch-figure .fig-box:hover::after{opacity:1}
+    .arch-figure img{display:block;width:100%;height:auto}
+    .arch-figure figcaption{
+      padding:15px 22px;font-size:14px;line-height:1.7;color:#6B7689;background:#fff;
+      border:1px solid #DDE2EA;border-top:0;border-radius:0 0 20px 20px;margin-top:-1px;
+    }
+    .arch-figure figcaption b{color:#16233A;font-weight:600}
+    .arch-lightbox{
+      position:fixed;inset:0;z-index:9999;background:rgba(8,14,26,.94);
+      display:none;align-items:center;justify-content:center;padding:3vh 3vw;cursor:zoom-out;
+    }
+    .arch-lightbox.on{display:flex}
+    .arch-lightbox img{max-width:100%;max-height:94vh;width:auto;height:auto;border-radius:10px;box-shadow:0 30px 90px rgba(0,0,0,.55)}
+    .arch-lightbox .lb-close{
+      position:absolute;top:18px;right:24px;color:#fff;font-size:30px;line-height:1;
+      background:none;border:0;cursor:pointer;opacity:.75;
+    }
+    .arch-lightbox .lb-close:hover{opacity:1}
+    @media (max-width:760px){
+      .arch-figure{margin-top:34px}
+      .arch-figure figcaption{font-size:13px;padding:13px 16px}
+      .arch-figure .fig-box::after{display:none}
+    }
+
 </style>
 <style>
 html,body{overflow-x:hidden;max-width:100%}
@@ -788,6 +824,17 @@ box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 24px 48px -24px rgba(25
           <span><strong>独立配置</strong>让部门和知识留在各自边界内。</span>
           <span><strong>回流归档</strong>让每次都留下可追溯的结果。</span>
         </div>
+
+        <figure class="arch-figure reveal" id="workbench-view">
+          <div class="fig-box" role="button" tabindex="0" aria-label="查看架构大图">
+            <img loading="lazy" decoding="async" src="assets/arch-workbench.webp"
+                 width="2400" height="1339"
+                 alt="集中工作台架构：主控智能体统一分派，财务、运营、企划三组智能体各自执行工作并生成业务小软件，全部运行在同一个集中部署工作台内" />
+          </div>
+          <figcaption>
+            <b>集中工作台</b>：主控统一分派，财务、运营、企划三组智能体各自执行。每个智能体既承担<b>本部门的活</b>，也能<b>跨部门协作</b>；执行过程中顺手产出的业务小软件，同样留在企业本地服务器——人不会带走，新人照样能用。
+          </figcaption>
+        </figure>
       </div>
     </section>
 <figure class="inline-figure"><div class="fig-box"><img loading="lazy" decoding="async" src="assets/line-1.jpg" alt="Astraea Plan 运行场景"></div></figure>
@@ -978,5 +1025,31 @@ box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 24px 48px -24px rgba(25
 })();
 </script>
 
+
+<div class="arch-lightbox" id="archLightbox" aria-hidden="true" role="dialog" aria-label="架构大图">
+  <button class="lb-close" aria-label="关闭">&times;</button>
+  <img src="" alt="集中工作台架构大图" />
+</div>
+<script>
+(function(){
+  var fig = document.querySelector('.arch-figure .fig-box');
+  var lb  = document.getElementById('archLightbox');
+  if (!fig || !lb) return;
+  var big = lb.querySelector('img');
+  function open(){
+    big.src = fig.querySelector('img').currentSrc || fig.querySelector('img').src;
+    lb.classList.add('on'); lb.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function close(){
+    lb.classList.remove('on'); lb.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+  fig.addEventListener('click', open);
+  fig.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  lb.addEventListener('click', close);
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+})();
+</script>
 </body>
 </html>
