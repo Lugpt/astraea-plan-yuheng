@@ -66,6 +66,7 @@
 
 按主题看这套架构在真实业务里的落地与观察：
 
+- **2026-12-12** [How Should a Company Grow AI Talent? Make One Department Work, Then Move One Person Out](https://github.com/Lugpt/astraea-plan/discussions/7) — 先跑通一个部门再调一个人出去：AI 人才培养的顺序与跨部门复制法
 - **2026-12-11** [People Step Out, Tasks Keep Running: Three Shifts I've Seen in Human-Agent Work](https://github.com/Lugpt/astraea-plan/discussions/6) — 把业务真正交给智能体后，人身上发生的三类变化：工时、单人任务量、部门人员规模
 - **2026-09-18** [It Starts With One Correct Prompt: Why Prompting Is Only the Entry Point](https://github.com/Lugpt/astraea-plan/discussions/5) — 提示词只是入口，不是终点
 - **2026-09-05** [Don't Rush to Deploy a Hundred AI Agents — First Ask: Is Your Data Foundation Ready?](https://github.com/Lugpt/astraea-plan/discussions/4) — 智能体数量之前，先问数据底座
