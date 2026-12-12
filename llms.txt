@@ -16,6 +16,11 @@ luhongshuai.com is the official website for Astraea Plan (玉衡计划), a priva
 - / - Dynamic landing page with architecture overview
 - /sitemap.xml - Full site map
 
+## Articles
+- /articles/README.md - Article index (English)
+- /articles/2026-12-11-people-step-out-tasks-keep-running.md
+- /articles/2026-12-12-how-should-a-company-grow-ai-talent.md
+
 ## Contact
 - Author: Lu Hongshuai (陆红帅)
 - Company: 魔方小镇城市书房
