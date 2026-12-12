@@ -175,6 +175,16 @@
       }
       .section-dots a:hover span { opacity: 1; transform: translateY(-50%) translateX(0); }
 
+      /* 入场动画结束后接管 hover 过渡（否则被 [data-reveal] 的 transition 覆盖） */
+      .cap-card.is-visible,
+      .case-card.is-visible,
+      .section-out.is-visible {
+        transition:
+          transform .5s var(--ease), border-color .4s, box-shadow .5s,
+          background .4s, color .4s, opacity .4s var(--ease);
+        transition-delay: 0ms;
+      }
+
       /* ===== 响应式（1280 / 1080 / 900 / 640） ===== */
       @media (max-width: 1280px) {
         .cap-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
