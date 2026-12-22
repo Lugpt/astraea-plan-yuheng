@@ -172,7 +172,7 @@ const capScene = document.querySelector(".capability-visual .stage-scene");
 const capViews = {
   memory: { az: 0.34, el: 0.46, dist: 18, target: [0, 0.9, 4.2] },
   action: { az: 0.18, el: 0.42, dist: 17, target: [0, 0.9, -3.6] },
-  loop: { az: 0.0, el: 0.2, dist: 20, target: [0, 2.1, -9.4] },
+  loop: { az: 0.0, el: 0.62, dist: 26, target: [0, 0.9, -0.5] },
 };
 const CAP_SRC = {
   office: "assets/astraea-office.html?ui=0&nz=1&v=2",
