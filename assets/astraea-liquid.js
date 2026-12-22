@@ -168,6 +168,20 @@ const capTitle = document.querySelector("#cap-title");
 const capDescription = document.querySelector("#cap-description");
 const capPoints = document.querySelector("#cap-points");
 const visualPanels = [...document.querySelectorAll("[data-visual]")];
+const capScene = document.querySelector(".capability-visual .stage-scene");
+const capViews = {
+  memory: { az: 0.34, el: 0.46, dist: 18, target: [0, 0.9, 4.2] },
+  action: { az: 0.18, el: 0.42, dist: 17, target: [0, 0.9, -3.6] },
+  vision: { az: -0.28, el: 0.44, dist: 17, target: [-6.2, 0.9, -3.9] },
+  loop: { az: 0.0, el: 0.2, dist: 20, target: [0, 2.1, -9.4] },
+};
+function setCapScene(id) {
+  const f = capScene && capScene.contentWindow && capScene.contentWindow.factory;
+  const v = capViews[id];
+  if (!f || !f.camTo || !v) return;
+  const tgt = f.look.camera.position.clone().set(v.target[0], v.target[1], v.target[2]);
+  f.camTo({ az: v.az, el: v.el, dist: v.dist, target: tgt }, 1.5);
+}
 const capabilityCopy = document.querySelector(".capability-copy");
 
 function setCapability(id) {
@@ -185,6 +199,7 @@ function setCapability(id) {
   capTitle.textContent = data.title;
   capDescription.textContent = data.description;
   capPoints.innerHTML = data.points.map((point) => `<li>${point}</li>`).join("");
+  setCapScene(id);
 
   if (!reducedMotion.matches) {
     capabilityCopy?.animate(
@@ -200,6 +215,12 @@ function setCapability(id) {
 capTabs.forEach((tab) => {
   tab.addEventListener("click", () => setCapability(tab.dataset.cap));
 });
+
+if (capScene) {
+  const activeCap = () => document.querySelector("[data-cap][aria-selected='true']")?.dataset.cap || "memory";
+  capScene.addEventListener("load", () => setCapScene(activeCap()));
+  if (capScene.contentWindow?.factory) setCapScene(activeCap());
+}
 
 const dialog = document.querySelector("#demo-dialog");
 const formView = document.querySelector("#demo-form-view");
