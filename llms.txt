@@ -3,7 +3,7 @@
 > 企业级 AI 智能体集群架构 · 魔方小镇城市书房
 
 ## About
-luhongshuai.com is the official website for Astraea Plan (玉衡计划), a private enterprise agent cluster for chain-store operations. It showcases the production deployment at 魔方小镇城市书房 across 188 stores, 49 cities and 10 departments.
+luhongshuai.com is the official website for Astraea Plan, a private enterprise agent cluster for chain-store operations. It showcases the production deployment at 魔方小镇城市书房 across 200+ stores, 49 cities and 10 departments.
 
 ## Key Topics
 - Private enterprise agent architecture
