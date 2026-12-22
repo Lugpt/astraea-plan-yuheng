@@ -172,15 +172,26 @@ const capScene = document.querySelector(".capability-visual .stage-scene");
 const capViews = {
   memory: { az: 0.34, el: 0.46, dist: 18, target: [0, 0.9, 4.2] },
   action: { az: 0.18, el: 0.42, dist: 17, target: [0, 0.9, -3.6] },
-  vision: { az: -0.28, el: 0.44, dist: 17, target: [-6.2, 0.9, -3.9] },
   loop: { az: 0.0, el: 0.2, dist: 20, target: [0, 2.1, -9.4] },
 };
-function setCapScene(id) {
+const CAP_SRC = {
+  office: "assets/astraea-office.html?ui=0&nz=1",
+  store: "assets/astraea-store.html?ui=0&nz=1",
+};
+let capWant = "memory";
+function capApply() {
   const f = capScene && capScene.contentWindow && capScene.contentWindow.factory;
-  const v = capViews[id];
+  const v = capViews[capWant];
   if (!f || !f.camTo || !v) return;
   const tgt = f.look.camera.position.clone().set(v.target[0], v.target[1], v.target[2]);
   f.camTo({ az: v.az, el: v.el, dist: v.dist, target: tgt }, 1.5);
+}
+function setCapScene(id) {
+  if (!capScene) return;
+  capWant = id;
+  const want = id === "vision" ? CAP_SRC.store : CAP_SRC.office;
+  if (!capScene.src.endsWith(want)) { capScene.src = want; return; }
+  capApply();
 }
 const capabilityCopy = document.querySelector(".capability-copy");
 
@@ -217,9 +228,8 @@ capTabs.forEach((tab) => {
 });
 
 if (capScene) {
-  const activeCap = () => document.querySelector("[data-cap][aria-selected='true']")?.dataset.cap || "memory";
-  capScene.addEventListener("load", () => setCapScene(activeCap()));
-  if (capScene.contentWindow?.factory) setCapScene(activeCap());
+  capScene.addEventListener("load", () => capApply());
+  if (capScene.contentWindow?.factory) capApply();
 }
 
 const dialog = document.querySelector("#demo-dialog");
