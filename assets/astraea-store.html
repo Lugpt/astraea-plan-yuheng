@@ -8542,11 +8542,16 @@ void main() {
         c2.textAlign = 'center'; c2.textBaseline = 'middle'
         c2.fillText(txt, 256, 66)
         const tex = new T.CanvasTexture(cv)
-        const mat = new T.MeshStandardMaterial({ map: tex, roughness: 0.6, side: T.DoubleSide, transparent: true, depthWrite: false })
+        const mat = new T.MeshStandardMaterial({ map: tex, roughness: 0.6, transparent: true, depthWrite: false })
         const m = new T.Mesh(new T.PlaneGeometry(2.4 * s, 0.6 * s), mat)
         m.position.set(X(px), yy, Z(py))
         m.renderOrder = 3
         g.add(m)
+        const mb = new T.Mesh(m.geometry, mat)
+        mb.position.copy(m.position)
+        mb.rotation.y = Math.PI
+        mb.renderOrder = 3
+        g.add(mb)
       }
       tag('主入口', 1.4, 10.3, 1.1, 2.0)
       tag('吧台', 4.0, 12.3, 1.0)
