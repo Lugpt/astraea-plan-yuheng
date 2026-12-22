@@ -8706,11 +8706,16 @@ void main() {
         c2.textAlign = 'center'; c2.textBaseline = 'middle'
         c2.fillText(txt, 256, 66)
         const tex = new T.CanvasTexture(cv)
-        const mat = new T.MeshStandardMaterial({ map: tex, roughness: 0.6, side: T.DoubleSide, transparent: true, depthWrite: false })
+        const mat = new T.MeshStandardMaterial({ map: tex, roughness: 0.6, transparent: true, depthWrite: false })
         const m = new T.Mesh(new T.PlaneGeometry(2.4 * s, 0.6 * s), mat)
         m.position.set(X(px), yy, Z(py))
         m.renderOrder = 3
         g.add(m)
+        const mb = new T.Mesh(m.geometry, mat)
+        mb.position.copy(m.position)
+        mb.rotation.y = Math.PI
+        mb.renderOrder = 3
+        g.add(mb)
       }
       tag('主入口', 1.4, 10.3, 1.1, 2.0)
       tag('吧台', 4.0, 12.3, 1.0)
@@ -9539,9 +9544,14 @@ if (typeof document !== 'undefined' && typeof FactorySkill !== 'undefined' && Fa
     // 键盘
     K.box(g, 0.5, 0.02, 0.16, dark, 0, 0.79, 0.16, { r: 0.01 })
     // 部门台签（悬在工位上方，正面朝外）
-    const plate = new T.Mesh(new T.PlaneGeometry(2.8, 0.9), new T.MeshStandardMaterial({ map: deptPlate(o.label || '部门', o.code), transparent: true, roughness: 0.5, side: T.DoubleSide }))
+    const plateMat = new T.MeshStandardMaterial({ map: deptPlate(o.label || '部门', o.code), transparent: true, roughness: 0.5 })
+    const plate = new T.Mesh(new T.PlaneGeometry(2.8, 0.9), plateMat)
     plate.position.set(0, 2.3, 0.15)
     g.add(plate)
+    const plateB = new T.Mesh(plate.geometry, plateMat)
+    plateB.position.copy(plate.position)
+    plateB.rotation.y = Math.PI
+    g.add(plateB)
     // 智能体
     const op = K.person(g, { seed: o.seed || 5 })
     K.live(op.g)
@@ -9563,9 +9573,14 @@ if (typeof document !== 'undefined' && typeof FactorySkill !== 'undefined' && Fa
     for (let i = 0; i < 5; i++) K.box(g, 0.2, 0.28, 0.42, K.paint(['#e3b23c', '#c7473a', '#3a7d4f', '#2f5f8a', '#6c4f8c'][i], 0.7), -0.56 + i * 0.26, 1.02, -0.05, { r: 0.01 })
     const scr = K.box(g, 0.5, 0.3, 0.05, K.screenMat('list', '#9be7ff'), 0.62, 1.1, -0.1, { r: 0.01 })
     scr.castShadow = false
-    const plate = new T.Mesh(new T.PlaneGeometry(2.4, 0.8), new T.MeshStandardMaterial({ map: deptPlate(o.label || '归档', o.code), transparent: true, roughness: 0.5, side: T.DoubleSide }))
+    const plateMat = new T.MeshStandardMaterial({ map: deptPlate(o.label || '归档', o.code), transparent: true, roughness: 0.5 })
+    const plate = new T.Mesh(new T.PlaneGeometry(2.4, 0.8), plateMat)
     plate.position.set(0, 2.2, 0.15)
     g.add(plate)
+    const plateB = new T.Mesh(plate.geometry, plateMat)
+    plateB.position.copy(plate.position)
+    plateB.rotation.y = Math.PI
+    g.add(plateB)
     const op = K.person(g, { seed: o.seed || 9 })
     K.live(op.g)
     op.g.position.set(0, 0, 0.4)
