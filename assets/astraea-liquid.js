@@ -175,8 +175,8 @@ const capViews = {
   loop: { az: 0.0, el: 0.2, dist: 20, target: [0, 2.1, -9.4] },
 };
 const CAP_SRC = {
-  office: "assets/astraea-office.html?ui=0&nz=1",
-  store: "assets/astraea-store.html?ui=0&nz=1",
+  office: "assets/astraea-office.html?ui=0&nz=1&v=2",
+  store: "assets/astraea-store.html?ui=0&nz=1&v=2",
 };
 let capWant = "memory";
 function capApply() {
