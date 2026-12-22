@@ -9195,6 +9195,7 @@ void main() {
     controls.minDistance = 12
     controls.maxDistance = span * 5
     if (Q.get('lock') === '1') controls.enabled = false
+    if (Q.get('nz') === '1') controls.enableZoom = false
     controls.target.copy(ctr)
     const setView = (v, target = ctr) => {
       cam.position.set(target.x + Math.sin(v.az) * Math.cos(v.el) * v.dist, target.y + Math.sin(v.el) * v.dist, target.z + Math.cos(v.az) * Math.cos(v.el) * v.dist)
