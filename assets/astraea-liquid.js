@@ -373,6 +373,7 @@ async function initLiquidGlass() {
   const stage = document.querySelector("#liquid-stage");
   const cursor = document.querySelector(".glass-cursor");
   if (!canvas || !stage) return;
+  if (stage.querySelector(".stage-scene")) return;
 
   let renderer;
   try {
